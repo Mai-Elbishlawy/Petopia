@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petopia — Dry Pet Food Production Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=lavender3" />
+</head>
+<body class="light">
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="4" r="2"/>
+            <circle cx="18" cy="8" r="2"/>
+            <circle cx="20" cy="16" r="2"/>
+            <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Petopia</h1>
+          <p class="subtitle">Dry Pet Food Production &amp; Profit Optimizer</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" role="tablist" aria-label="Workspace views">
+        <button type="button" class="tab-btn active" data-view="input-view" role="tab" aria-selected="true">
+          Factory Inputs
+        </button>
+        <button type="button" class="tab-btn" data-view="results-view" id="tab-results" role="tab" aria-selected="false" disabled>
+          Results Dashboard
+        </button>
+        <button type="button" class="tab-btn" data-view="steps-view" id="tab-steps" role="tab" aria-selected="false" disabled>
+          Simplex Steps
+        </button>
+      </nav>
+
+      <div class="header-actions" aria-label="Quick actions">
+        <button type="button" id="btn-load-example" class="btn btn-secondary">Load Example</button>
+        <button type="button" id="btn-clear" class="btn btn-ghost">Reset</button>
+        <button type="button" id="btn-theme-toggle" class="btn btn-icon" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Alert / Error Container -->
+    <div id="global-alert" class="alert hidden" role="alert"></div>
+
+    <!-- ==================== VIEW 1: FACTORY INPUTS (HOME) ==================== -->
+    <section id="input-view" class="view-section active">
+      <!-- Petopia Lavender Editorial Hero -->
+      <div class="petopia-overview">
+        <div class="overview-main">
+          <div class="overview-kicker">PETOPIA &bull; LINEAR PROGRAMMING WORKSPACE</div>
+          <h2 class="overview-title">Turn raw material stock into your highest-profit production plan</h2>
+          <p class="overview-desc">
+            Built for dry cat and dog food factories, <strong>Petopia</strong> models your ingredients, product formulations, and unit profit margins as a Linear Program and solves it from scratch using the Standard Simplex Method.
+          </p>
+          <div class="workflow-strip">
+            <div class="wf-step">
+              <span class="wf-num">01</span>
+              <span>Set raw material limits &amp; recipes</span>
+            </div>
+            <span class="wf-sep" aria-hidden="true">&rarr;</span>
+            <div class="wf-step">
+              <span class="wf-num">02</span>
+              <span>Define selling prices &amp; costs</span>
+            </div>
+            <span class="wf-sep" aria-hidden="true">&rarr;</span>
+            <div class="wf-step">
+              <span class="wf-num">03</span>
+              <span>Solve &amp; inspect every tableau</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-right">
+          <div class="overview-photo" aria-hidden="true">
+            <img src="hero-bowl.png?v=lavender3" alt="Petopia lavender pet food bowl with dry kibble spilling over" />
+          </div>
+
+          <aside class="overview-panel" aria-label="Live model overview">
+          <div class="panel-header">
+            <span class="panel-title">Current LP Model</span>
+            <span class="panel-tag">Standard Simplex</span>
+          </div>
+          <div class="panel-metrics">
+            <div class="pm-row">
+              <span>Decision Variables</span>
+              <strong id="hero-products-count">4 products</strong>
+            </div>
+            <div class="pm-row">
+              <span>Material Constraints</span>
+              <strong id="hero-materials-count">5 limits</strong>
+            </div>
+            <div class="pm-row pm-row-accent">
+              <span>Optimal Profit (Z*)</span>
+              <strong id="hero-profit-val">Not solved yet</strong>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button type="button" id="btn-hero-solve" class="btn btn-primary btn-full">Solve Automatically</button>
+            <button type="button" id="btn-hero-steps" class="btn btn-outline btn-full">Show Every Step</button>
+          </div>
+        </aside>
+        </div>
+      </div>
+
+      <!-- Factory Settings Bar -->
+      <div class="card settings-bar-card">
+        <div class="card-header" style="margin-bottom:0">
+          <div>
+            <h2>Factory Settings</h2>
+            <p class="hint">All prices and quantities must use consistent currency and weight units. Example recipes are illustrative only.</p>
+          </div>
+          <div class="inline-fields">
+            <label class="field-inline">
+              <span>Currency</span>
+              <select id="input-currency" aria-label="Currency">
+                <option value="USD" selected>USD ($)</option>
+                <option value="EGP">EGP</option>
+                <option value="EUR">EUR (&euro;)</option>
+                <option value="GBP">GBP (&pound;)</option>
+                <option value="SAR">SAR</option>
+                <option value="AED">AED</option>
+                <option value="KWD">KWD</option>
+              </select>
+            </label>
+            <label class="field-inline">
+              <span>Quantity Unit</span>
+              <select id="input-unit" aria-label="Quantity Unit">
+                <option value="tons" selected>tons</option>
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="lbs">lbs</option>
+                <option value="bags">bags</option>
+                <option value="units">units</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Raw Materials / Constraints -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Raw Materials &amp; Limits <span class="badge badge-req">Constraints</span></h2>
+            <p class="hint">Each row defines a <strong>constraint</strong> (operator &amp; RHS limit). All constraints use <code>&le;</code> (available stock) for Standard Simplex.</p>
+          </div>
+          <button type="button" id="btn-add-material" class="btn btn-outline">+ Add Material</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="materials-table">
+            <thead>
+              <tr>
+                <th style="width: 44%">Material Name</th>
+                <th style="width: 16%" class="col-center">Constraint</th>
+                <th style="width: 26%">Quantity (<span class="unit-label">tons</span>)</th>
+                <th style="width: 14%" class="col-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="materials-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Decision Variables & Coefficients (Table 2) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Raw Material Requirements per Unit of Product <span class="badge badge-req">Decision Variables</span></h2>
+            <p class="hint">Define each <strong>decision variable</strong> (<code>x<sub>j</sub></code>) name and its <strong>coefficients</strong> (<code>a<sub>ij</sub></code>) in the constraints: <span class="unit-label">tons</span> of material needed per 1 <span class="unit-label">tons</span> of product (0 if unused).</p>
+          </div>
+          <button type="button" id="btn-add-product" class="btn btn-outline">+ Add Product</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="recipe-table">
+            <thead id="recipe-thead"></thead>
+            <tbody id="recipe-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Objective Function Coefficients (Table 3) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Products &amp; Unit Economics <span class="badge badge-req">Objective Function</span></h2>
+            <p class="hint">Defines the <strong>objective function coefficients</strong> (<code>c<sub>j</sub></code> = Selling Price &minus; Variable Cost) for each decision variable (<code>x<sub>j</sub></code>) defined above in <code>Max Z</code>.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="products-table">
+            <thead>
+              <tr>
+                <th>Var</th>
+                <th>Product Name</th>
+                <th>Selling Price</th>
+                <th>Variable Cost</th>
+                <th>Profit / Unit</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Solve Bar -->
+      <div class="solve-bar">
+        <div class="solve-note">
+          The Standard Simplex algorithm runs on the independent Python solver and records every intermediate tableau.
+        </div>
+        <div class="solve-buttons">
+          <button type="button" id="btn-solve-auto" class="btn btn-primary btn-lg">Solve Automatically</button>
+          <button type="button" id="btn-solve-steps" class="btn btn-accent btn-lg">Show Every Step</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: RESULTS DASHBOARD ==================== -->
+    <section id="results-view" class="view-section">
+      <div id="results-status-banner" class="alert hidden"></div>
+
+      <div id="results-optimal-container" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-primary">
+            <span class="kpi-label">Maximum Total Profit</span>
+            <strong class="kpi-value" id="kpi-max-profit">&mdash;</strong>
+            <span class="kpi-sub">Per production period</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Optimal Production</span>
+            <strong class="kpi-value" id="kpi-total-tons">&mdash;</strong>
+            <span class="kpi-sub">Across all active products</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Simplex Iterations</span>
+            <strong class="kpi-value" id="kpi-iterations">&mdash;</strong>
+            <span class="kpi-sub" id="kpi-iter-breakdown">Standard Simplex</span>
+          </div>
+        </div>
+
+        <div class="card interpretation-card">
+          <div class="card-header">
+            <h2>Business Interpretation</h2>
+            <button type="button" id="btn-go-steps" class="btn btn-accent">Inspect Step-by-Step Simplex &rarr;</button>
+          </div>
+          <p id="results-interpretation" class="interpretation-text"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Optimal Production Plan</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Product</th>
+                  <th class="col-num">Optimal Production</th>
+                  <th class="col-num">Profit / Unit</th>
+                  <th class="col-num">Profit Contribution</th>
+                </tr>
+              </thead>
+              <tbody id="results-plan-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Resource Utilization</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Raw Material</th>
+                  <th class="col-center">Constraint</th>
+                  <th class="col-num">Available / Limit</th>
+                  <th class="col-num">Used</th>
+                  <th class="col-num">Remaining</th>
+                  <th style="width: 20%">Utilization</th>
+                </tr>
+              </thead>
+              <tbody id="results-util-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="view-footer">
+        <button type="button" id="btn-back-inputs" class="btn btn-secondary">&larr; Edit Factory Inputs</button>
+        <button type="button" id="btn-view-steps-footer" class="btn btn-accent">View Step-by-Step Solution &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: STEP-BY-STEP SIMPLEX ==================== -->
+    <section id="steps-view" class="view-section">
+      <div class="card steps-nav-card">
+        <div class="steps-nav-top">
+          <div>
+            <h2>Standard Simplex Walkthrough</h2>
+            <p class="hint" id="steps-counter-label">Step 1 of 1</p>
+          </div>
+          <div class="steps-controls">
+            <button type="button" id="btn-prev-step" class="btn btn-secondary">&larr; Previous Step</button>
+            <button type="button" id="btn-next-step" class="btn btn-primary">Next Step &rarr;</button>
+            <button type="button" id="btn-toggle-all" class="btn btn-outline">Show All Steps</button>
+            <button type="button" id="btn-back-results" class="btn btn-ghost">Back to Results</button>
+          </div>
+        </div>
+        <div id="step-pills" class="step-pills"></div>
+      </div>
+
+      <div id="steps-content"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      Petopia &bull; Dry Pet Food Production Optimizer &bull; Pure-Python Standard Simplex Engine
+    </div>
+  </footer>
+
+  <script src="script.js?v=lavender3"></script>
+</body>
+</html>
