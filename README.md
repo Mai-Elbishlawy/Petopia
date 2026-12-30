@@ -1,6 +1,19 @@
-# 🐾 Petopia – Pet Food Optimization System
-
-An interactive pet food optimization application that uses **Linear Programming (LP)** and the **Simplex Method** to determine the optimal production quantities of different pet food products while maximizing profit and satisfying resource constraints.
+<table cellpadding="12">
+  <tr>
+    <td width="65%" valign="top" align="left">
+      <h2>🐾 Petopia - Pet Food Optimization System</h2>
+      <p>
+        An interactive pet food optimization application that uses
+        Linear Programming and the Simplex Method to determine
+        optimal production quantities while maximizing profit
+        and satisfying resource constraints.
+      </p>
+    </td>
+    <td width="35%" valign="top" align="right">
+      <img src="images/hello.jpg" width="220" alt="Petopia" />
+    </td>
+  </tr>
+</table>
 
 ## 📌 Project Overview
 
@@ -19,9 +32,9 @@ The system allows users to:
 The application provides an interactive interface for entering optimization data and viewing the results.
 
 <p align="center">
-  <img src="docs/images/main-interface-1.jpeg" width="260" />
-  <img src="docs/images/main-interface-2.jpeg" width="260" />
-  <img src="docs/images/main-interface-3.jpeg" width="260" />
+  <img src="images/main-interface-1.jpeg" width="260" />
+  <img src="images/main-interface-2.jpeg" width="260" />
+  <img src="images/main-interface-3.jpeg" width="260" />
 </p>
 
 ## 📊 Dashboard
@@ -29,8 +42,8 @@ The application provides an interactive interface for entering optimization data
 The dashboard presents the optimization results in a clear and organized way, helping users understand the recommended production quantities and resource utilization.
 
 <p align="center">
-  <img src="docs/images/result-dashboard-1.jpeg" width="260" />
-  <img src="docs/images/result-dashboard-1.jpeg" width="260" />
+  <img src="images/result-dashboard-1.jpeg" width="260" />
+  <img src="images/result-dashboard-1.jpeg" width="260" />
 </p>
 
 ## ⚙️ Optimization Steps
@@ -121,12 +134,12 @@ Where sᵢ represents the unused amount of resource i.
 The following screenshots demonstrate the optimization process and the changes in the Simplex tableau during the iterations.
 
 <p align="center">
-  <img src="docs/images/simplex-steps-1" width="260" />
-  <img src="docs/images/simplex-steps-2" width="260" />
-  <img src="docs/images/simplex-steps-3" width="260" />
-  <img src="docs/images/simplex-steps-4" width="260" />
-  <img src="docs/images/simplex-steps-5" width="260" />
-  <img src="docs/images/simplex-steps-6" width="260" />
+  <img src="images/simplex-steps-1.jpeg" width="260" />
+  <img src="images/simplex-steps-2.jpeg" width="260" />
+  <img src="images/simplex-steps-3.jpeg" width="260" />
+  <img src="images/simplex-steps-4.jpeg" width="260" />
+  <img src="images/simplex-steps-5.jpeg" width="260" />
+  <img src="images/simplex-steps-6.jpeg" width="260" />
 </p>
 
 ## 🧠 Algorithm
@@ -159,19 +172,22 @@ The solver handles:
 ```text
 Petopia/
 │
-├── algo/
-│   ├── model_builder.py
-│   └── solver.py
+├── Petopia/
+│   ├── algo/
+│   ├── gui/
+│   ├── app.py
+│   └── requirements.txt
 │
-├── gui/
-│   ├── templates/
-│   └── static/
-│
-├── app.py
-├── requirements.txt
-│
-├── docs/
-│   └── images/
+├── images/
+│   ├── main-interface-1.jpeg
+│   ├── main-interface-2.jpeg
+│   ├── main-interface-3.jpeg
+│   ├── dashboard-1.jpeg
+│   ├── dashboard-2.jpeg
+│   ├── dashboard-3.jpeg
+│   ├── steps-1.jpeg
+│   ├── steps-2.jpeg
+│   └── ...
 │
 └── README.md
 ```
